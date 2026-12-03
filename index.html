@@ -169,7 +169,7 @@ footer{margin-top:36px;text-align:center;font-size:11px;line-height:1.6;opacity:
 <section class="feat fade" style="animation-delay:.1s">
   <span class="badge">GRATUIT · PLACES LIMITÉES</span>
   <h2>Masterclass<br>gratuite</h2>
-  <p>Ven. 11 décembre · 13h (Paris) · En ligne</p>
+  <p>Mer. 16 décembre · 13h (Paris) · En ligne</p>
   <div class="count" id="count">
     <div><b id="cd-d">--</b><span>JOURS</span></div>
     <div><b id="cd-h">--</b><span>HEURES</span></div>
@@ -247,7 +247,7 @@ footer{margin-top:36px;text-align:center;font-size:11px;line-height:1.6;opacity:
   <p class="tdisc">Résultats individuels de nos membres, partagés avec leur accord. Ils ne sont pas représentatifs de tous les membres et ne préjugent pas des résultats futurs : toutes les positions ne sont pas gagnantes. Tout investissement en bourse comporte un risque de perte en capital. Contenu à but éducatif, ne constituant pas un conseil en investissement.</p>
 
   <div class="cta2">
-    <div style="font-size:12px;font-weight:800;letter-spacing:2px">🎓 GRATUIT · VEN. 11 DÉCEMBRE · 13H (PARIS)</div>
+    <div style="font-size:12px;font-weight:800;letter-spacing:2px">🎓 GRATUIT · MER. 16 DÉCEMBRE · 13H (PARIS)</div>
     <h3>Et si la prochaine histoire, c'était la vôtre ?</h3>
     <p>Commencez par la masterclass gratuite en direct.</p>
     <a href="https://mentorat.lafamillerentiere.com/inscription" target="_blank">Je réserve ma place gratuite →</a>
@@ -293,7 +293,7 @@ document.getElementById("mbcp").addEventListener("click",async()=>{const b=docum
  try{await navigator.clipboard.writeText(em);b.textContent="Adresse copiée ✓"}
  catch(err){const r=document.createRange();r.selectNodeContents(document.getElementById("mbaddr"));const sel=getSelection();sel.removeAllRanges();sel.addRange(r);b.textContent="Sélectionnée : copiez-la"}});
 // Masterclass countdown
-const target=new Date("2026-12-11T13:00:00+01:00");
+const target=new Date("2026-12-16T13:00:00+01:00");
 function tick(){let s=Math.max(0,(target-new Date())/1000);
  const d=Math.floor(s/86400);s-=d*86400;const h=Math.floor(s/3600);s-=h*3600;const m=Math.floor(s/60);s=Math.floor(s-m*60);
  const z=n=>String(n).padStart(2,'0');
@@ -323,7 +323,7 @@ const G={trio:{t:"Le Trio Rentier",n:19,d:"img/trio/",pdf:"Guide-offert-Le-Trio-
 const gv=document.getElementById('gv'),gvp=document.getElementById('gvp');
 function openGuide(k){const g=G[k];document.getElementById('gvt').textContent='Guide offert · '+g.t;document.getElementById('gvpdf').href=g.pdf;
  let h='';for(let i=1;i<=g.n;i++)h+='<img loading="'+(i<3?'eager':'lazy')+'" src="'+g.d+'p-'+String(i).padStart(2,'0')+'.jpg" alt="Page '+i+'">';
- h+='<div class="gcta"><a class="m" href="https://calendly.com/lafamillerentiere/30min" target="_blank">📞 Réserver mon appel découverte</a><a class="s" href="https://mentorat.lafamillerentiere.com/inscription" target="_blank">🎓 Masterclass gratuite · 11 déc. 13h</a><a class="s" href="https://tally.so/r/LZpxPp" target="_blank">✍️ Candidater au mentorat</a></div>';
+ h+='<div class="gcta"><a class="m" href="https://calendly.com/lafamillerentiere/30min" target="_blank">📞 Réserver mon appel découverte</a><a class="s" href="https://mentorat.lafamillerentiere.com/inscription" target="_blank">🎓 Masterclass gratuite · 16 déc. 13h</a><a class="s" href="https://tally.so/r/LZpxPp" target="_blank">✍️ Candidater au mentorat</a></div>';
  gvp.innerHTML=h;gvp.scrollTop=0;gv.classList.add('on');document.body.style.overflow='hidden'}
 function closeGuide(){gv.classList.remove('on');document.body.style.overflow=''}
 // accès aux guides contre un e-mail (formulaire Netlify « guide »)
