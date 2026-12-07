@@ -21,10 +21,10 @@ async function tagId(name, key) {
   return made.body?.id;
 }
 
-async function contactId(email, prenom, key) {
+async function contactId(email, prenom, key, extra = []) {
   const made = await call('/contacts', key, {
     method: 'POST',
-    body: JSON.stringify({ email, fields: prenom ? [{ slug: 'first_name', value: prenom }] : [] }),
+    body: JSON.stringify({ email, fields: [...(prenom ? [{ slug: 'first_name', value: prenom }] : []), ...extra] }),
   });
   if (made.ok && made.body?.id) return made.body.id;
   console.log('Creation contact', made.status, JSON.stringify(made.body));
@@ -38,22 +38,33 @@ export const handler = async (event) => {
   if (!key) { console.log('SYSTEME_API_KEY manquante'); return ok('pas de cle'); }
   let payload;
   try { payload = JSON.parse(event.body || '{}').payload; } catch (e) { console.log('JSON invalide'); return ok('json'); }
-  if (!payload || payload.form_name !== 'guide') { console.log('formulaire ignore', payload && payload.form_name); return ok('ignore'); }
+  const form = payload && payload.form_name;
+  if (form !== 'guide' && form !== 'candidature') { console.log('formulaire ignore', form); return ok('ignore'); }
   const d = payload.data || {};
   const email = (d.email || '').trim();
   if (!email) return ok("pas d'e-mail");
   try {
-    const id = await contactId(email, (d.prenom || '').trim(), key);
+    const extra = [];
+    if (d.nom) extra.push({ slug: 'surname', value: String(d.nom).trim() });
+    if (d.telephone) extra.push({ slug: 'phone_number', value: String(d.telephone).trim() });
+    let id = await contactId(email, (d.prenom || '').trim(), key, extra);
+    if (!id && extra.length) id = await contactId(email, (d.prenom || '').trim(), key);
     if (!id) { console.log('Contact non cree pour', email); return ok('echec contact'); }
-    const tags = ['Guide offert'];
-    if (d.guide) tags.push('Guide : ' + d.guide);
+    const tags = [];
+    if (form === 'guide') { tags.push('Guide offert'); if (d.guide) tags.push('Guide : ' + d.guide); }
+    else {
+      tags.push('Candidature mentorat');
+      tags.push(d.profil === 'Qualifié' ? 'Candidature qualifiee' : 'Candidature a nourrir');
+      if (d.pret === 'Oui' || d.pret === 'Oui, en plusieurs fois') tags.push('Pret a demarrer');
+    }
     if (d.capital) {
       const c = String(d.capital).toLowerCase().replace(/\s|\u00a0|\u202f/g, '');
       let lab = 'non precise';
       if (c.startsWith('moins')) lab = 'moins de 5k';
       else if (c.startsWith('5000')) lab = '5k a 20k';
       else if (c.startsWith('20000')) lab = '20k a 50k';
-      else if (c.startsWith('plus')) lab = 'plus de 50k';
+      else if (c.startsWith('50000')) lab = '50k a 100k';
+      else if (c.startsWith('plus')) lab = form === 'candidature' ? 'plus de 100k' : 'plus de 50k';
       tags.push('Capital ' + lab);
     }
     for (const name of tags) {

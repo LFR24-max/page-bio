@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Candidature au mentorat · La Famille Rentière</title>
+<meta name="description" content="Candidatez à l'accompagnement de La Famille Rentière : 2 minutes.">
+<meta name="theme-color" content="#14203A">
+<link rel="icon" href="img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Cardo:wght@700&family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#14203A;--navy2:#1E2D4D;--gold:#D2AF6C;--gold2:#F0D9A4;--cream:#FFF8EA}
+*{box-sizing:border-box}
+html,body{margin:0;color:var(--cream);font-family:Montserrat,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{background:radial-gradient(120% 60% at 50% 0%,#2a3d66 0%,var(--navy) 55%,#0d1528 100%);min-height:100vh;background-attachment:fixed}
+.wrap{max-width:520px;margin:0 auto;padding:26px 20px 60px}
+.top{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.top img{width:52px;height:52px;border-radius:50%;box-shadow:0 0 0 2px rgba(210,175,108,.4)}
+.top b{font-family:Cardo,serif;font-size:21px;color:var(--gold2)}
+.top a{margin-left:auto;color:var(--cream);opacity:.7;font-size:13px;text-decoration:none}
+.bar{height:6px;background:rgba(255,255,255,.1);border-radius:9px;overflow:hidden;margin:6px 0 4px}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#E6C887,#B8924F);border-radius:9px;transition:width .35s}
+.stepn{font-size:12px;letter-spacing:2px;color:var(--gold);font-weight:800;text-transform:uppercase}
+.card{background:rgba(255,255,255,.045);border:1px solid rgba(210,175,108,.22);border-radius:22px;padding:24px 20px;margin-top:14px;box-shadow:0 18px 50px rgba(0,0,0,.35)}
+.step{display:none;animation:in .35s ease}
+.step.on{display:block}
+@keyframes in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+h1{font-family:Cardo,serif;font-size:30px;line-height:1.15;margin:4px 0 14px;color:var(--gold2)}
+h2{font-family:Cardo,serif;font-size:24px;line-height:1.2;margin:0 0 16px;color:var(--gold2)}
+p{line-height:1.55;font-size:15px;margin:0 0 12px;opacity:.92}
+ul.ok{list-style:none;padding:0;margin:0 0 16px}
+ul.ok li{padding:7px 0 7px 30px;position:relative;font-size:15px;line-height:1.45}
+ul.ok li:before{content:"✓";position:absolute;left:0;top:6px;width:20px;height:20px;border-radius:50%;background:var(--gold);color:var(--navy);font-weight:800;font-size:12px;display:grid;place-items:center}
+.small{font-size:13px;opacity:.7}
+label.q{display:block;font-weight:700;font-size:15px;margin:16px 0 8px}
+label.q:first-of-type{margin-top:0}
+label.q em{color:var(--gold);font-style:normal}
+input[type=text],input[type=email],input[type=tel],textarea{width:100%;padding:15px 16px;border-radius:14px;border:2px solid transparent;background:var(--cream);color:var(--navy);font:600 16px Montserrat,sans-serif;outline:none}
+input:focus,textarea:focus{border-color:var(--gold)}
+textarea{min-height:110px;resize:vertical}
+.opts{display:grid;gap:9px}
+.opt{display:flex;align-items:center;gap:12px;padding:14px 15px;border-radius:14px;background:rgba(255,255,255,.06);border:1.5px solid rgba(210,175,108,.25);cursor:pointer;font-weight:600;font-size:15px;transition:.15s}
+.opt:hover{background:rgba(255,255,255,.1)}
+.opt input{display:none}
+.opt .k{flex:0 0 26px;height:26px;border-radius:8px;border:1.5px solid rgba(210,175,108,.6);display:grid;place-items:center;font-size:12px;font-weight:800;color:var(--gold)}
+.opt.sel{background:linear-gradient(150deg,#E6C887,#B8924F);color:var(--navy);border-color:transparent}
+.opt.sel .k{background:var(--navy);color:var(--gold2);border-color:var(--navy)}
+.scale{display:grid;grid-template-columns:repeat(10,1fr);gap:5px}
+.scale .opt{justify-content:center;padding:13px 0;font-family:Anton,sans-serif;font-size:18px;font-weight:400}
+.scale .opt .k{display:none}
+.scl{display:flex;justify-content:space-between;font-size:12px;opacity:.65;margin-top:6px}
+.nav{display:flex;gap:10px;margin-top:22px}
+.btn{flex:1;padding:16px;border-radius:14px;border:0;font:800 16px Montserrat,sans-serif;cursor:pointer;text-decoration:none;text-align:center;display:block}
+.go{background:linear-gradient(150deg,#E6C887,#B8924F);color:var(--navy);box-shadow:0 10px 26px rgba(0,0,0,.35)}
+.back{flex:0 0 auto;background:rgba(255,255,255,.08);color:var(--cream);padding:16px 20px}
+.err{color:#ffb4a8;font-weight:600;font-size:14px;min-height:20px;margin-top:10px}
+.end .big{font-family:Anton,sans-serif;font-size:44px;line-height:1;text-transform:uppercase;color:var(--cream);margin:8px 0 12px}
+.end .go{margin-top:14px}
+.end .alt{background:var(--navy2);color:var(--cream);border:1px solid rgba(210,175,108,.35);margin-top:10px}
+.legal{text-align:center;font-size:11.5px;opacity:.55;margin-top:22px;line-height:1.5}
+.opt.sel #ck:after{content:"✓"}
+.hp{position:absolute;left:-9999px}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <div class="top"><img src="img/logo.png" alt=""><b>La Famille Rentière</b><a href="/">← Retour</a></div>
+ <div id="prog" style="display:none"><div class="stepn" id="stepn"></div><div class="bar"><i id="bar"></i></div></div>
+
+ <form id="cf" name="candidature" method="POST" data-netlify="true" netlify-honeypot="bot-field" novalidate>
+ <input type="hidden" name="form-name" value="candidature">
+ <p class="hp"><input name="bot-field" tabindex="-1" autocomplete="off"></p>
+ <div class="card">
+
+  <!-- 0 intro -->
+  <section class="step on" data-step="0">
+   <h1>Faites travailler votre capital avec une méthode claire.</h1>
+   <p>Cette candidature est pour vous si vous voulez :</p>
+   <ul class="ok">
+    <li>faire grandir votre capital avec une stratégie structurée</li>
+    <li>savoir quoi acheter, quand entrer et quand sortir</li>
+    <li>compléter vos revenus sans dépendre uniquement de votre salaire</li>
+    <li>devenir autonome en quelques heures par mois</li>
+   </ul>
+   <p class="small">⏱️ 2 minutes. Nous lisons chaque candidature personnellement.</p>
+   <div class="nav"><button type="button" class="btn go" data-next>Commencer ma candidature →</button></div>
+  </section>
+
+  <!-- 1 vous -->
+  <section class="step" data-step="1">
+   <h2>Faisons connaissance</h2>
+   <label class="q" for="prenom">Votre prénom <em>*</em></label><input type="text" id="prenom" name="prenom" autocomplete="given-name" required>
+   <label class="q" for="nom">Votre nom <em>*</em></label><input type="text" id="nom" name="nom" autocomplete="family-name" required>
+   <label class="q" for="email">Votre e-mail <em>*</em></label><input type="email" id="email" name="email" autocomplete="email" inputmode="email" required>
+   <label class="q" for="tel">Votre numéro WhatsApp, avec l'indicatif (+33…) <em>*</em></label><input type="tel" id="tel" name="telephone" autocomplete="tel" placeholder="+33 6 12 34 56 78" required>
+   <label class="q" for="ig">Votre Instagram <span class="small">(facultatif)</span></label><input type="text" id="ig" name="instagram" placeholder="@">
+  </section>
+
+  <!-- 2 situation -->
+  <section class="step" data-step="2">
+   <h2>Votre situation</h2>
+   <label class="q">Quelle est votre situation professionnelle ? <em>*</em></label>
+   <div class="opts" data-name="situation">
+    <label class="opt"><input type="radio" name="situation" value="Salarié(e) cadre"><span class="k">A</span>Salarié(e) cadre</label>
+    <label class="opt"><input type="radio" name="situation" value="Dirigeant(e) / entrepreneur(e)"><span class="k">B</span>Dirigeant(e) / entrepreneur(e)</label>
+    <label class="opt"><input type="radio" name="situation" value="Indépendant(e) / profession libérale"><span class="k">C</span>Indépendant(e) / profession libérale</label>
+    <label class="opt"><input type="radio" name="situation" value="Retraité(e)"><span class="k">D</span>Retraité(e)</label>
+    <label class="opt"><input type="radio" name="situation" value="Autre"><span class="k">E</span>Autre</label>
+   </div>
+   <label class="q">Où en êtes-vous en bourse ? <em>*</em></label>
+   <div class="opts" data-name="niveau">
+    <label class="opt"><input type="radio" name="niveau" value="Jamais investi"><span class="k">A</span>Je n'ai jamais investi</label>
+    <label class="opt"><input type="radio" name="niveau" value="Livret / assurance-vie seulement"><span class="k">B</span>J'ai un livret / une assurance-vie, c'est tout</label>
+    <label class="opt"><input type="radio" name="niveau" value="Quelques actions ou ETF"><span class="k">C</span>J'ai déjà quelques actions ou ETF</label>
+    <label class="opt"><input type="radio" name="niveau" value="Investit régulièrement"><span class="k">D</span>J'investis régulièrement</label>
+   </div>
+  </section>
+
+  <!-- 3 projet -->
+  <section class="step" data-step="3">
+   <h2>Votre projet</h2>
+   <label class="q">Combien envisagez-vous d'investir dans les 12 prochains mois ? <em>*</em></label>
+   <div class="opts" data-name="capital">
+    <label class="opt"><input type="radio" name="capital" value="Moins de 5 000 €"><span class="k">A</span>Moins de 5 000 €</label>
+    <label class="opt"><input type="radio" name="capital" value="5 000 à 20 000 €"><span class="k">B</span>5 000 à 20 000 €</label>
+    <label class="opt"><input type="radio" name="capital" value="20 000 à 50 000 €"><span class="k">C</span>20 000 à 50 000 €</label>
+    <label class="opt"><input type="radio" name="capital" value="50 000 à 100 000 €"><span class="k">D</span>50 000 à 100 000 €</label>
+    <label class="opt"><input type="radio" name="capital" value="Plus de 100 000 €"><span class="k">E</span>Plus de 100 000 €</label>
+   </div>
+   <label class="q">Quel est votre objectif principal ? <em>*</em></label>
+   <div class="opts" data-name="objectif">
+    <label class="opt"><input type="radio" name="objectif" value="Revenu complémentaire régulier"><span class="k">A</span>Un revenu complémentaire régulier</label>
+    <label class="opt"><input type="radio" name="objectif" value="Croissance du capital long terme"><span class="k">B</span>Faire croître mon capital sur le long terme</label>
+    <label class="opt"><input type="radio" name="objectif" value="Préparer ma retraite"><span class="k">C</span>Préparer ma retraite</label>
+    <label class="opt"><input type="radio" name="objectif" value="Avenir de mes enfants"><span class="k">D</span>Préparer l'avenir de mes enfants</label>
+    <label class="opt"><input type="radio" name="objectif" value="Liberté financière"><span class="k">E</span>Devenir financièrement libre</label>
+   </div>
+  </section>
+
+  <!-- 4 frein -->
+  <section class="step" data-step="4">
+   <h2>Ce qui vous a freiné(e)</h2>
+   <label class="q" for="frein">Qu'est-ce qui vous a empêché(e) d'avancer jusqu'ici ? <em>*</em></label>
+   <textarea id="frein" name="frein" placeholder="Le manque de temps, la peur de perdre, ne pas savoir par où commencer…" required></textarea>
+  </section>
+
+  <!-- 5 engagement -->
+  <section class="step" data-step="5">
+   <h2>Votre engagement</h2>
+   <label class="q">Pouvez-vous consacrer environ 1 heure par semaine à vos investissements ? <em>*</em></label>
+   <div class="opts" data-name="temps">
+    <label class="opt"><input type="radio" name="temps" value="Oui"><span class="k">A</span>Oui</label>
+    <label class="opt"><input type="radio" name="temps" value="Non"><span class="k">B</span>Non</label>
+   </div>
+   <label class="q">Sur une échelle de 1 à 10, à quel point êtes-vous décidé(e) à passer à l'action maintenant ? <em>*</em></label>
+   <div class="opts scale" data-name="motivation">
+    <label class="opt"><input type="radio" name="motivation" value="1">1</label><label class="opt"><input type="radio" name="motivation" value="2">2</label><label class="opt"><input type="radio" name="motivation" value="3">3</label><label class="opt"><input type="radio" name="motivation" value="4">4</label><label class="opt"><input type="radio" name="motivation" value="5">5</label><label class="opt"><input type="radio" name="motivation" value="6">6</label><label class="opt"><input type="radio" name="motivation" value="7">7</label><label class="opt"><input type="radio" name="motivation" value="8">8</label><label class="opt"><input type="radio" name="motivation" value="9">9</label><label class="opt"><input type="radio" name="motivation" value="10">10</label>
+   </div>
+   <div class="scl"><span>Je réfléchis</span><span>C'est maintenant</span></div>
+  </section>
+
+  <!-- 6 investissement -->
+  <section class="step" data-step="6">
+   <h2>Dernière question</h2>
+   <label class="q">Notre accompagnement est un investissement dans votre formation. Si nous voyons ensemble qu'il vous correspond, seriez-vous en mesure de démarrer dans les 30 prochains jours ? <em>*</em></label>
+   <div class="opts" data-name="pret">
+    <label class="opt"><input type="radio" name="pret" value="Oui"><span class="k">A</span>Oui</label>
+    <label class="opt"><input type="radio" name="pret" value="Oui, en plusieurs fois"><span class="k">B</span>Oui, avec un paiement en plusieurs fois</label>
+    <label class="opt"><input type="radio" name="pret" value="Pas pour l'instant"><span class="k">C</span>Pas pour l'instant</label>
+   </div>
+   <label class="opt" style="margin-top:18px;align-items:flex-start;font-weight:500;font-size:13.5px"><input type="checkbox" id="consent" name="consentement" value="oui"><span class="k" id="ck"></span>J'accepte d'être recontacté(e) par La Famille Rentière (e-mail, WhatsApp) au sujet de ma candidature et de recevoir ses e-mails. Désinscription possible à tout moment.</label>
+  </section>
+
+  <!-- 7 fin A -->
+  <section class="step end" data-step="7">
+   <div class="stepn">Candidature reçue ✓</div>
+   <div class="big">Merci <span class="pn"></span> !</div>
+   <p>Votre profil correspond à ce que nous faisons. Dernière étape : réservez votre appel de 30 minutes avec nous. On fait le point sur votre situation, et on vous dit honnêtement si l'accompagnement est fait pour vous.</p>
+   <a class="btn go" id="cal" href="https://calendly.com/lafamillerentiere/30min" target="_blank">📞 Réserver mon appel →</a>
+   <a class="btn alt" href="https://mentorat.lafamillerentiere.com/inscription" target="_blank">🎓 Masterclass gratuite · mer. 16 déc. 13h</a>
+  </section>
+
+  <!-- 8 fin B -->
+  <section class="step end" data-step="8">
+   <div class="stepn">Candidature reçue ✓</div>
+   <div class="big">Merci <span class="pn"></span> !</div>
+   <p>Pour bien démarrer, voici le meilleur point de départ : notre masterclass gratuite, en direct. On y montre notre méthode, étape par étape.</p>
+   <a class="btn go" href="https://mentorat.lafamillerentiere.com/inscription" target="_blank">🎓 Je m'inscris à la masterclass →</a>
+   <a class="btn alt" href="/">🎁 Recevoir le guide « Le Trio Rentier »</a>
+  </section>
+
+  <div class="err" id="err" role="alert"></div>
+  <div class="nav" id="nav" style="display:none">
+   <button type="button" class="btn back" id="prev">←</button>
+   <button type="button" class="btn go" id="next">Suivant →</button>
+  </div>
+ </div>
+ </form>
+ <div class="legal">Investir comporte un risque de perte en capital. Résultats individuels, non garantis.<br>Vos réponses restent confidentielles et ne sont utilisées que pour étudier votre candidature.</div>
+</div>
+<script>
+const steps=[...document.querySelectorAll('.step')],LAST_Q=6,form=document.getElementById('cf'),err=document.getElementById('err'),nav=document.getElementById('nav'),nextB=document.getElementById('next'),prevB=document.getElementById('prev');
+let cur=0;
+function show(n){cur=n;steps.forEach(s=>s.classList.toggle('on',+s.dataset.step===n));
+ const q=n>=1&&n<=LAST_Q;nav.style.display=q?'flex':'none';document.getElementById('prog').style.display=q?'block':'none';
+ if(q){document.getElementById('stepn').textContent='Étape '+n+' sur '+LAST_Q;document.getElementById('bar').style.width=(n/LAST_Q*100)+'%'}
+ nextB.textContent=n===LAST_Q?'Envoyer ma candidature →':'Suivant →';err.textContent='';window.scrollTo({top:0,behavior:'smooth'})}
+document.querySelector('[data-next]').onclick=()=>show(1);
+prevB.onclick=()=>show(Math.max(1,cur-1));
+document.querySelectorAll('.opt input').forEach(i=>i.addEventListener('change',()=>{
+ if(i.type==='radio'){document.querySelectorAll('input[name="'+i.name+'"]').forEach(x=>x.closest('.opt').classList.toggle('sel',x.checked))}
+ else{i.closest('.opt').classList.toggle('sel',i.checked)}}));
+const v=n=>{const e=form.elements[n];if(!e)return'';if(e instanceof RadioNodeList)return e.value;return(e.value||'').trim()};
+function check(n){
+ if(n===1){if(!v('prenom'))return'Indiquez votre prénom.';if(!v('nom'))return'Indiquez votre nom.';
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v('email')))return'Indiquez une adresse e-mail valide.';
+  if(v('telephone').replace(/\D/g,'').length<8)return'Indiquez votre numéro WhatsApp avec l\'indicatif.'}
+ if(n===2){if(!v('situation'))return'Choisissez votre situation professionnelle.';if(!v('niveau'))return'Dites-nous où vous en êtes en bourse.'}
+ if(n===3){if(!v('capital'))return'Choisissez un montant.';if(!v('objectif'))return'Choisissez votre objectif principal.'}
+ if(n===4){if(v('frein').length<3)return'Dites-nous en quelques mots ce qui vous a freiné(e).'}
+ if(n===5){if(!v('temps'))return'Répondez à la question sur le temps.';if(!v('motivation'))return'Choisissez une note de 1 à 10.'}
+ if(n===6){if(!v('pret'))return'Répondez à la dernière question.';if(!document.getElementById('consent').checked)return'Cochez la case pour envoyer votre candidature.'}
+ return''}
+nextB.onclick=async()=>{const m=check(cur);if(m){err.textContent=m;return}
+ if(cur<LAST_Q){show(cur+1);return}
+ nextB.disabled=true;nextB.textContent='Envoi…';
+ const qualif=!(v('capital')==='Moins de 5 000 €'||v('pret')==="Pas pour l'instant");
+ const data=new FormData(form);data.set('profil',qualif?'Qualifié':'À nourrir');
+ try{await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(data).toString()})}catch(e){}
+ try{localStorage.setItem('lfr_lead','1')}catch(e){}
+ document.querySelectorAll('.pn').forEach(s=>s.textContent=v('prenom'));
+ const cal=document.getElementById('cal');const u=new URL(cal.href);u.searchParams.set('name',v('prenom')+' '+v('nom'));u.searchParams.set('email',v('email'));cal.href=u.toString();
+ show(qualif?7:8)};
+form.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.tagName!=='TEXTAREA'){e.preventDefault();nextB.click()}});
+</script>
+</body>
+</html>
