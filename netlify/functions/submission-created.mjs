@@ -17,6 +17,7 @@ async function tagId(name, key) {
   const hit = (found.body?.items || []).find(t => (t.name || '').toLowerCase() === name.toLowerCase());
   if (hit) return hit.id;
   const made = await call('/tags', key, { method: 'POST', body: JSON.stringify({ name }) });
+  if (!made.body?.id) console.log('Creation tag', name, made.status, JSON.stringify(made.body));
   return made.body?.id;
 }
 
@@ -46,7 +47,15 @@ export const handler = async (event) => {
     if (!id) { console.log('Contact non cree pour', email); return ok('echec contact'); }
     const tags = ['Guide offert'];
     if (d.guide) tags.push('Guide : ' + d.guide);
-    if (d.capital) tags.push('Capital : ' + d.capital);
+    if (d.capital) {
+      const c = String(d.capital).toLowerCase().replace(/\s|\u00a0|\u202f/g, '');
+      let lab = 'non precise';
+      if (c.startsWith('moins')) lab = 'moins de 5k';
+      else if (c.startsWith('5000')) lab = '5k a 20k';
+      else if (c.startsWith('20000')) lab = '20k a 50k';
+      else if (c.startsWith('plus')) lab = 'plus de 50k';
+      tags.push('Capital ' + lab);
+    }
     for (const name of tags) {
       const t = await tagId(name, key);
       if (t) {
