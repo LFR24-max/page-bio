@@ -60,6 +60,23 @@ textarea{min-height:110px;resize:vertical}
 .end .alt{background:var(--navy2);color:var(--cream);border:1px solid rgba(210,175,108,.35);margin-top:10px}
 .legal{text-align:center;font-size:11.5px;opacity:.55;margin-top:22px;line-height:1.5}
 .opt.sel #ck:after{content:"✓"}
+.tem{margin:18px -20px 6px;padding:0 20px}
+.tem h3{font-family:Cardo,serif;color:var(--gold2);font-size:21px;margin:0 0 4px}
+.tem .sub{font-size:12.5px;opacity:.65;margin:0 0 12px}
+.stats3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.stats3 div{background:linear-gradient(150deg,#E6C887,#B8924F);color:var(--navy);border-radius:14px;padding:10px 6px;text-align:center}
+.stats3 b{display:block;font-family:Anton,sans-serif;font-weight:400;font-size:24px;line-height:1.05}
+.stats3 span{font-size:10.5px;font-weight:700;line-height:1.25;display:block;margin-top:3px}
+.rail{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.rail::-webkit-scrollbar{display:none}
+.tc{flex:0 0 72%;scroll-snap-align:start;border-radius:16px;overflow:hidden;background:var(--navy2);border:1px solid rgba(210,175,108,.3);cursor:zoom-in}
+.tc img{display:block;width:100%;height:190px;object-fit:cover}
+.tc .cap{padding:10px 12px 12px}
+.tc .k{font-size:11px;letter-spacing:2px;font-weight:800;color:var(--gold)}
+.tc .v{font-family:Anton,sans-serif;font-size:22px;line-height:1.1;margin:2px 0 4px}
+.tc .cq{font-size:13px;font-style:italic;opacity:.85}
+.lb{position:fixed;inset:0;background:rgba(6,10,20,.92);display:none;align-items:center;justify-content:center;z-index:9;padding:20px}
+.lb.on{display:flex}.lb img{max-width:100%;max-height:90vh;border-radius:12px}
 .hp{position:absolute;left:-9999px}
 </style>
 </head>
@@ -83,6 +100,21 @@ textarea{min-height:110px;resize:vertical}
     <li>compléter vos revenus sans dépendre uniquement de votre salaire</li>
     <li>devenir autonome en quelques heures par mois</li>
    </ul>
+   <div class="tem">
+    <h3>Ils l'ont fait</h3>
+    <p class="sub">Les vrais messages de nos membres · glissez →</p>
+    <div class="stats3"><div><b>2 mois</b><span>pour rembourser son mentorat</span></div><div><b>+20 %</b><span>en 15 jours sur une action</span></div><div><b>+50 %</b><span>pour Eric</span></div></div>
+    <div class="rail">
+     <div class="tc" data-src="img/t01.jpg"><img src="img/t01.jpg" alt="Témoignage Etienne" loading="lazy" style="object-position:center 35%"><div class="cap"><div class="k">ETIENNE</div><div class="v">+20 % en 15 jours</div><div class="cq">« Je recommande à fond votre accompagnement »</div></div></div>
+     <div class="tc" data-src="img/t05.jpg"><img src="img/t05.jpg" alt="Témoignage Myriam" loading="lazy" style="object-position:top"><div class="cap"><div class="k">MYRIAM</div><div class="v">Mentorat remboursé en 2 mois</div><div class="cq">« Maintenant c'est tout bénef ! »</div></div></div>
+     <div class="tc" data-src="img/t11.jpg"><img src="img/t11.jpg" alt="Témoignage Eric" loading="lazy" style="object-position:bottom"><div class="cap"><div class="k">ERIC</div><div class="v">+50 %</div><div class="cq">« Augmentation +50% »</div></div></div>
+     <div class="tc" data-src="img/t03.jpg"><img src="img/t03.jpg" alt="Témoignage Jordan" loading="lazy" style="object-position:center 55%"><div class="cap"><div class="k">JORDAN</div><div class="v">+20 %</div><div class="cq">« Moi j'ai fait 20 % »</div></div></div>
+     <div class="tc" data-src="img/t07.jpg"><img src="img/t07.jpg" alt="Témoignage Mylène" loading="lazy" style="object-position:center 85%"><div class="cap"><div class="k">MYLÈNE</div><div class="v">+10 % en 6 jours</div><div class="cq">« Pas peu fière »</div></div></div>
+     <div class="tc" data-src="img/t08.jpg"><img src="img/t08.jpg" alt="Témoignage Sébastien" loading="lazy" style="object-position:top"><div class="cap"><div class="k">SÉBASTIEN</div><div class="v">+10 %</div><div class="cq">« Un petit +10% qui fait quand même plaisir »</div></div></div>
+     <div class="tc" data-src="img/t06.jpg"><img src="img/t06.jpg" alt="Témoignage Myriam" loading="lazy" style="object-position:center 60%"><div class="cap"><div class="k">MYRIAM</div><div class="v">+1 777 £</div><div class="cq">« Depuis j'ai eu quelques succès »</div></div></div>
+    </div>
+    <p class="sub" style="margin-top:6px">Résultats individuels, non garantis.</p>
+   </div>
    <p class="small">⏱️ 2 minutes. Nous lisons chaque candidature personnellement.</p>
    <div class="nav"><button type="button" class="btn go" data-next>Commencer ma candidature →</button></div>
   </section>
@@ -197,6 +229,7 @@ textarea{min-height:110px;resize:vertical}
   </div>
  </div>
  </form>
+ <div class="lb" id="lb"><img alt=""></div>
  <div class="legal">Investir comporte un risque de perte en capital. Résultats individuels, non garantis.<br>Vos réponses restent confidentielles et ne sont utilisées que pour étudier votre candidature.</div>
 </div>
 <script>
@@ -232,6 +265,7 @@ nextB.onclick=async()=>{const m=check(cur);if(m){err.textContent=m;return}
  document.querySelectorAll('.pn').forEach(s=>s.textContent=v('prenom'));
  const cal=document.getElementById('cal');const u=new URL(cal.href);u.searchParams.set('name',v('prenom')+' '+v('nom'));u.searchParams.set('email',v('email'));cal.href=u.toString();
  show(qualif?7:8)};
+const lb=document.getElementById('lb');document.querySelectorAll('.tc').forEach(c=>c.onclick=()=>{lb.querySelector('img').src=c.dataset.src;lb.classList.add('on')});lb.onclick=()=>lb.classList.remove('on');
 form.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.tagName!=='TEXTAREA'){e.preventDefault();nextB.click()}});
 </script>
 </body>
